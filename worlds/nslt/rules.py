@@ -20,7 +20,7 @@ def set_rules(world: NewSuperLuckysTaleWorld):
                 world.set_rule(level_entrance, rule)
 
         boss_entrance = world.get_entrance(f"{hub.name} -> {hub.boss}")
-        rule = Has(ITEM_CLOVER, world.options.boss_clovers.value * (hub_index + 1))
+        rule = Has(ITEM_CLOVER, world.options.boss_pages.value * (hub_index + 1))
         world.set_rule(boss_entrance, rule)
 
         for puzzle in hub.puzzles:

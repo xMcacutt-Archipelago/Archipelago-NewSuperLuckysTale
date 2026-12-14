@@ -47,8 +47,8 @@ def create_items(world: NewSuperLuckysTaleWorld):
         else:
             create_single(name, world)
 
-    create_multiple(ITEM_CLOVER, world.options.boss_clovers.value * 5, world)
-    create_multiple(ITEM_CLOVER, world.options.extra_clovers.value, world)
+    create_multiple(ITEM_CLOVER, world.options.boss_pages.value * 5, world)
+    create_multiple(ITEM_CLOVER, world.options.extra_pages.value, world)
 
     if world.options.include_foxington:
         create_single(ITEM_FOXINGTON_CHIP, world)

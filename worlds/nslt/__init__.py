@@ -26,7 +26,6 @@ class NewSuperLuckysTaleWorld(World):
     the dreaded Kitty Litter.
     """
     game = GAME_NAME
-    nstl_world_version = "v1.0.0"
     options_dataclass = NewSuperLuckysTaleOptions
     options: NewSuperLuckysTaleOptions
     topology_present = True
@@ -48,8 +47,8 @@ class NewSuperLuckysTaleWorld(World):
         self.options.include_foxington.value = slot_data["IncludeFoxington"]
         self.options.require_bosses.value = slot_data["RequireBosses"]
         self.options.foxington_medals.value = slot_data["FoxingtonMedals"]
-        self.options.boss_clovers.value = slot_data["BossClovers"]
-        self.options.extra_clovers.value = slot_data["ExtraClovers"]
+        self.options.boss_pages.value = slot_data["BossClovers"]
+        self.options.extra_pages.value = slot_data["ExtraClovers"]
         self.starting_level = slot_data["StartingLevel"]
         return slot_data
 
@@ -87,14 +86,14 @@ class NewSuperLuckysTaleWorld(World):
         set_rules(self)
 
     def fill_slot_data(self) -> dict[str, Any]:
-        self.make_puml()
+        #self.make_puml()
         return {
-            "ModVersion": "1.0.0",
+            "ModVersion": "1.1.0",
             "IncludeFoxington": self.options.include_foxington.value,
             "FoxingtonMedals": self.options.foxington_medals.value,
-            "BossClovers": self.options.boss_clovers.value,
+            "BossClovers": self.options.boss_pages.value,
             "RequireBosses": self.options.require_bosses.value,
-            "ExtraClovers": self.options.extra_clovers.value,
+            "ExtraClovers": self.options.extra_pages.value,
             "StartingLevel": self.starting_level,
             "DeathLink": self.options.death_link.value,
         }

@@ -22,23 +22,23 @@ class FoxingtonMedalRequirement(Range):
     default = 5
 
 
-class BossCloverRequirement(Range):
+class BossPageRequirement(Range):
     """
-    Number of clovers needed to unlock each boss
+    Number of pages needed to unlock each boss
     """
-    display_name = "Boss Clover Requirement"
+    display_name = "Boss Page Requirement"
     range_start = 15
     range_end = 25
     default = 20
 
 
-class ExtraClovers(Range):
+class ExtraPages(Range):
     """
-    Number of additional clovers to add to the item pool
+    Number of additional pages to add to the item pool
 
     WARNING: Setting this high will reduce the filler and make you game much shorter.
     """
-    display_name = "Extra Clovers"
+    display_name = "Extra Pages"
     range_start = 0
     range_end = 40
 
@@ -54,9 +54,9 @@ class RequireBosses(Toggle):
 
 nslt_option_groups = [
     OptionGroup("Goal Options", [
-        BossCloverRequirement,
+        BossPageRequirement,
         RequireBosses,
-        ExtraClovers,
+        ExtraPages,
     ]),
     OptionGroup("Foxington Options", [
         IncludeFoxington,
@@ -72,6 +72,6 @@ class NewSuperLuckysTaleOptions(PerGameCommonOptions):
     include_foxington: IncludeFoxington
     foxington_medals: FoxingtonMedalRequirement
     require_bosses: RequireBosses
-    boss_clovers: BossCloverRequirement
-    extra_clovers: ExtraClovers
+    boss_pages: BossPageRequirement
+    extra_pages: ExtraPages
     death_link: DeathLink
