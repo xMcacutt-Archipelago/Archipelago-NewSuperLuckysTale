@@ -39,7 +39,7 @@ def create_multiple(name: str, amount: int, world: NewSuperLuckysTaleWorld, item
 
 
 def create_items(world: NewSuperLuckysTaleWorld):
-    total_location_count: int = len(world.multiworld.get_unfilled_locations(world.player))
+    total_location_count = len(world.multiworld.get_unfilled_locations(world.player))
 
     for name, item in level_unlock_items.items():
         if name.startswith(world.starting_level):
@@ -54,6 +54,10 @@ def create_items(world: NewSuperLuckysTaleWorld):
         create_single(ITEM_FOXINGTON_CHIP, world)
         create_single(ITEM_FOXINGTON_LYD, world)
         create_multiple(ITEM_MEDAL, world.options.foxington_medals.value * 3, world)
+
+    if world.options.move_rando:
+        for move in Moves:
+            create_single(move, world)
 
     remaining_locations = total_location_count - len(world.itempool)
     junk = get_random_item_names(world.random, remaining_locations, junk_weights)
@@ -81,6 +85,13 @@ def generate_level_unlock_items():
 generate_level_unlock_items()
 
 
+move_items: dict[str, ItemData] = {}
+def generate_move_items():
+    for i, move in enumerate(Moves):
+        move_items[move] = ItemData(0x200 + i, ItemClassification.progression)
+generate_move_items()
+
+
 nslt_item_table: dict[str, ItemData] = {
     ITEM_CLOVER: ItemData(0x1, ItemClassification.progression),
     ITEM_MEDAL: ItemData(0x2, ItemClassification.progression),
@@ -88,6 +99,7 @@ nslt_item_table: dict[str, ItemData] = {
     ITEM_EXTRA_LIFE: ItemData(0x302, ItemClassification.filler),
     ITEM_FOXINGTON_CHIP: ItemData(0x310, ItemClassification.progression),
     ITEM_FOXINGTON_LYD: ItemData(0x311, ItemClassification.progression),
+    **move_items,
     **level_unlock_items,
 }
 

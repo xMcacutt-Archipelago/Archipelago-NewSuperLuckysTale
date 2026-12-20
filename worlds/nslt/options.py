@@ -15,7 +15,7 @@ class IncludeFoxington(Toggle):
 
 class FoxingtonMedalRequirement(Range):
     """
-    Number of medals required to unlock each boss in Foxington
+    Number of medals required to unlock each boss in Foxington.
     """
     range_start = 3
     range_end = 5
@@ -24,7 +24,7 @@ class FoxingtonMedalRequirement(Range):
 
 class BossPageRequirement(Range):
     """
-    Number of pages needed to unlock each boss
+    Number of pages needed to unlock each boss.
     """
     display_name = "Boss Page Requirement"
     range_start = 15
@@ -34,7 +34,7 @@ class BossPageRequirement(Range):
 
 class ExtraPages(Range):
     """
-    Number of additional pages to add to the item pool
+    Number of additional pages to add to the item pool.
 
     WARNING: Setting this high will reduce the filler and make you game much shorter.
     """
@@ -47,9 +47,17 @@ class RequireBosses(Toggle):
     """
     Whether completing bosses is required to unlock the Jinx door.
 
-    If "Include Foxington" is enabled, Wrigglemania must also be completed
+    If "Include Foxington" is enabled, Wrigglemania must also be completed.
     """
     display_name = "Require Bosses"
+
+
+class MoveRandomization(Toggle):
+    """
+    When active, Lucky starts with only the ability to jump.
+    Other moves are sent as items.
+    """
+    display_name = "Move Randomization"
 
 
 nslt_option_groups = [
@@ -57,6 +65,9 @@ nslt_option_groups = [
         BossPageRequirement,
         RequireBosses,
         ExtraPages,
+    ]),
+    OptionGroup("Logic Options", [
+        MoveRandomization,
     ]),
     OptionGroup("Foxington Options", [
         IncludeFoxington,
@@ -75,3 +86,4 @@ class NewSuperLuckysTaleOptions(PerGameCommonOptions):
     boss_pages: BossPageRequirement
     extra_pages: ExtraPages
     death_link: DeathLink
+    move_rando: MoveRandomization

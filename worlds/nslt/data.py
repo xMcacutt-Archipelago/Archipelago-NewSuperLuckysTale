@@ -64,6 +64,11 @@ ITEM_EXTRA_LIFE = "Extra Life"
 ITEM_FOXINGTON_CHIP = "CH1P - Fox Holes - Foxington"
 ITEM_FOXINGTON_LYD = "Lyd - Fox Holes - Foxington"
 
+MOVE_DOUBLE_JUMP = "Double Jump"
+MOVE_BURROW = "Burrow"
+MOVE_AIR_DIVE = "Air Dive"
+MOVE_SPIN = "Tail Swipe"
+
 LEVEL_PAGE = "Level Page"
 HIDDEN_PAGE = "Hidden Page"
 COIN_PAGE = "Coin Page"
@@ -72,6 +77,13 @@ PAGE = "Page"
 HOT_DOG = "Hot Dog"
 MEDAL = "Medal"
 LETTERS = ["L", "U", "C", "K", "Y"]
+
+Moves = [
+    MOVE_DOUBLE_JUMP,
+    MOVE_BURROW,
+    MOVE_AIR_DIVE,
+    MOVE_SPIN,
+]
 
 class NewSupHub:
     name: str
