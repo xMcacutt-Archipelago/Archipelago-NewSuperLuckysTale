@@ -3,7 +3,7 @@ from typing import Any, Optional
 
 from BaseClasses import MultiWorld, Item, CollectionState, Region
 from worlds.AutoWorld import World, WebWorld
-from worlds.nslt.data import GAME_NAME, nslt_flat_core_levels
+from worlds.nslt.data import GAME_NAME, nslt_starting_levels, L_HEAVY_HEADS, L_AQUEDUCTS, L_CARNIVAL_COURT
 from worlds.nslt.items import nslt_item_table, create_items, get_random_item_names, junk_weights, create_single, \
     NewSuperLuckysTaleItem
 from worlds.nslt.locations import nslt_locs, NewSuperLuckysTaleLocation
@@ -49,6 +49,7 @@ class NewSuperLuckysTaleWorld(World):
         self.options.foxington_medals.value = slot_data["FoxingtonMedals"]
         self.options.boss_pages.value = slot_data["BossClovers"]
         self.options.extra_pages.value = slot_data["ExtraClovers"]
+        self.options.move_rando.value = slot_data["MoveRando"]
         self.starting_level = slot_data["StartingLevel"]
         return slot_data
 
@@ -66,7 +67,8 @@ class NewSuperLuckysTaleWorld(World):
             self.handle_ut_yamless(None)
             return
         if not self.starting_level:
-            self.starting_level = self.random.choice(nslt_flat_core_levels)
+            self.starting_level = self.random.choice(nslt_starting_levels)
+            print(self.starting_level)
 
     def create_regions(self):
         create_regions(self)
@@ -86,14 +88,15 @@ class NewSuperLuckysTaleWorld(World):
         set_rules(self)
 
     def fill_slot_data(self) -> dict[str, Any]:
-        #self.make_puml()
+        self.make_puml()
         return {
-            "ModVersion": "1.1.0",
+            "ModVersion": "1.2.0",
             "IncludeFoxington": self.options.include_foxington.value,
             "FoxingtonMedals": self.options.foxington_medals.value,
             "BossClovers": self.options.boss_pages.value,
             "RequireBosses": self.options.require_bosses.value,
             "ExtraClovers": self.options.extra_pages.value,
+            "MoveRando": self.options.move_rando.value,
             "StartingLevel": self.starting_level,
             "DeathLink": self.options.death_link.value,
         }

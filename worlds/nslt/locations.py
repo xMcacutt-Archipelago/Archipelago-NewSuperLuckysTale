@@ -40,6 +40,7 @@ def create_locations(world: NewSuperLuckysTaleWorld, reg: Region):
     if world.options.include_foxington:
         create_locations_from_dict(world, foxington_locs, reg)
     create_locations_from_dict(world, puzzle_locs, reg)
+    create_locations_from_dict(world, game_locs, reg)
 
 
 core_level_locs = {}
@@ -47,6 +48,7 @@ letter_locs = {}
 boss_locs = {}
 puzzle_locs = {}
 foxington_locs = {}
+game_locs = {}
 
 
 def generate_locs():
@@ -75,12 +77,18 @@ def generate_locs():
         if hub.boss != B_JINX:
             boss_locs[f"Defeat {hub.boss}"] = LocData(boss_loc, hub.boss)
 
+    for game_index, game in enumerate(CarnivalGames):
+        game_locs[f"{L_CARNIVAL_COURT} - {game} Ticket"] = LocData(0x230 + game_index, L_CARNIVAL_COURT)
+
+
 generate_locs()
+
 
 nslt_locs = {
     **core_level_locs,
     **letter_locs,
     **boss_locs,
     **puzzle_locs,
-    **foxington_locs
+    **foxington_locs,
+    **game_locs
 }

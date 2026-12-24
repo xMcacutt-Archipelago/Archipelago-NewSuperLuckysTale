@@ -69,6 +69,13 @@ MOVE_BURROW = "Burrow"
 MOVE_AIR_DIVE = "Air Dive"
 MOVE_SPIN = "Tail Swipe"
 
+Moves = [
+    MOVE_DOUBLE_JUMP,
+    MOVE_BURROW,
+    MOVE_AIR_DIVE,
+    MOVE_SPIN,
+]
+
 LEVEL_PAGE = "Level Page"
 HIDDEN_PAGE = "Hidden Page"
 COIN_PAGE = "Coin Page"
@@ -78,11 +85,22 @@ HOT_DOG = "Hot Dog"
 MEDAL = "Medal"
 LETTERS = ["L", "U", "C", "K", "Y"]
 
-Moves = [
-    MOVE_DOUBLE_JUMP,
-    MOVE_BURROW,
-    MOVE_AIR_DIVE,
-    MOVE_SPIN,
+CC_BUMPER = "Bumper Cars"
+CC_FORTUNE = "Fortune Teller"
+CC_TARGET = "Target Practice"
+CC_CHICKEN = "Chicken Race"
+CC_WHACK = "Whack-A-Mole"
+CC_FIGHT = "Arena Fight"
+CC_STRENGTH = "High Striker"
+
+CarnivalGames = [
+    CC_STRENGTH,
+    CC_FORTUNE,
+    CC_BUMPER,
+    CC_CHICKEN,
+    CC_TARGET,
+    CC_FIGHT,
+    CC_WHACK,
 ]
 
 class NewSupHub:
@@ -97,22 +115,23 @@ class NewSupHub:
         self.puzzles = puzzles
         self.boss = boss
 
-nslt_flat_core_levels = [
-    L_HEAVY_HEADS,
+# Cannot be starting levels:
+# Heavy Heads - The door leading to anything needs everything but double jump.
+# Piggy Peril - Burrow is essential for base logic.
+# Egg Roll - Spin and Air Dive are very essential for progression and puzzles.
+# Pungent Paths - You need Burrow to escape the beginning area
+# Melon Madness - You need Burrow for everything
+# Trapped in Paradise - Burrow | Spin needed for wall levers
+nslt_starting_levels = [
     L_AQUEDUCTS,
     L_GO_FETCH,
     L_DUNGEON_RUN,
-    L_PIGGY_PERIL,
-    L_EGG_ROLL,
     L_RIPE_ROLLER,
-    L_PUNGENT_PATHS,
     L_8_FOLD_PATH,
     L_LADDER_MATCH,
-    L_MELON_MADNESS,
     L_PEACEFUL_PLACE,
     L_CRAWL_WALK_RUN,
     L_SECURING_THE_TALENT,
-    L_TRAPPED_IN_PARADISE,
     L_THREE_CANON_SALUTE,
     L_CARNIVAL_COURT,
     L_TERROR_TRAIN,

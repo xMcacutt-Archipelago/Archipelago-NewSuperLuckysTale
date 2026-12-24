@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from rule_builder.options import OptionFilter
-from rule_builder.rules import Has, CanReachLocation, CanReachRegion, HasAny, True_
+from rule_builder.rules import Has, CanReachLocation, CanReachRegion, HasAny, True_, AtLeast
 from .data import *
 from .options import MoveRandomization
 
@@ -16,6 +16,17 @@ can_spin = HasAny(MOVE_SPIN, options=[OptionFilter(MoveRandomization, MoveRandom
 can_burrow = HasAny(MOVE_BURROW, options=[OptionFilter(MoveRandomization, MoveRandomization.option_true)])
 can_air_dive = Has(MOVE_AIR_DIVE, options=[OptionFilter(MoveRandomization, MoveRandomization.option_true)])
 true = True_()
+
+def can_reach_letters(level: str):
+    return (CanReachLocation(f"{level} - Letter L")
+          & CanReachLocation(f"{level} - Letter U")
+          & CanReachLocation(f"{level} - Letter C")
+          & CanReachLocation(f"{level} - Letter K")
+          & CanReachLocation(f"{level} - Letter Y"))
+
+def can_reach_tickets(count: int):
+    return AtLeast(count, *[CanReachLocation(f"{L_CARNIVAL_COURT} - {game} Ticket") for game in CarnivalGames])
+
 # | for or
 # & for and
 # Only Air dive can activate grounded switch targets, the Ground pound punch is also tied to Air dive
@@ -38,12 +49,12 @@ true = True_()
 # Pungent Paths - You need Burrow to escape the beginning area
 # Melon Madness - You need Burrow for everything
 # Trapped in Paradise - Burrow | Spin needed for wall levers
-# Carnival Court - Almost everything you do is meaningless without the spin ability. However, 1 whole ticket can be obtained with no abilities.
+
 locations_rules_lookup = {
     f"{L_HEAVY_HEADS} - Level Page": can_air_dive & can_burrow & can_spin,
     f"{L_HEAVY_HEADS} - Hidden Page": can_air_dive & can_burrow & can_spin,
     f"{L_HEAVY_HEADS} - Coin Page": can_air_dive & can_burrow & can_spin,
-    f"{L_HEAVY_HEADS} - Lucky Page": can_air_dive & can_burrow & can_spin,
+    f"{L_HEAVY_HEADS} - Lucky Page": can_reach_letters(L_HEAVY_HEADS),
     f"{L_HEAVY_HEADS} - Letter L": can_air_dive & can_burrow & can_spin,
     f"{L_HEAVY_HEADS} - Letter U": can_air_dive & can_burrow & can_spin,
     f"{L_HEAVY_HEADS} - Letter C": can_air_dive & can_burrow & can_spin,
@@ -54,7 +65,7 @@ locations_rules_lookup = {
     f"{L_AQUEDUCTS} - Level Page": can_spin,
     f"{L_AQUEDUCTS} - Hidden Page": can_air_dive,
     f"{L_AQUEDUCTS} - Coin Page": true,
-    f"{L_AQUEDUCTS} - Lucky Page": can_double_jump & can_air_dive,
+    f"{L_AQUEDUCTS} - Lucky Page": can_reach_letters(L_AQUEDUCTS),
     f"{L_AQUEDUCTS} - Letter L": can_double_jump & can_air_dive, # it is possible to get to this area with only Spin by spinning your tails into the ground collision above the start pos mid-air.
     f"{L_AQUEDUCTS} - Letter U": true,
     f"{L_AQUEDUCTS} - Letter C": true,
@@ -64,7 +75,7 @@ locations_rules_lookup = {
     f"{L_GO_FETCH} - Level Page": can_air_dive,
     f"{L_GO_FETCH} - Hidden Page": can_burrow | can_air_dive,
     f"{L_GO_FETCH} - Coin Page": true,
-    f"{L_GO_FETCH} - Lucky Page": true,
+    f"{L_GO_FETCH} - Lucky Page": can_reach_letters(L_GO_FETCH),
     f"{L_GO_FETCH} - Letter L": true,
     f"{L_GO_FETCH} - Letter U": true,
     f"{L_GO_FETCH} - Letter C": true,
@@ -74,7 +85,7 @@ locations_rules_lookup = {
     f"{L_DUNGEON_RUN} - Level Page": true,
     f"{L_DUNGEON_RUN} - Hidden Page": true,
     f"{L_DUNGEON_RUN} - Coin Page": true,
-    f"{L_DUNGEON_RUN} - Lucky Page": true,
+    f"{L_DUNGEON_RUN} - Lucky Page": can_reach_letters(L_DUNGEON_RUN),
     f"{L_DUNGEON_RUN} - Letter L": true,
     f"{L_DUNGEON_RUN} - Letter U": true,
     f"{L_DUNGEON_RUN} - Letter C": true,
@@ -85,7 +96,7 @@ locations_rules_lookup = {
     f"{L_PIGGY_PERIL} - Level Page": can_burrow & can_spin, #getting to the ending is a little difficult without double jump.
     f"{L_PIGGY_PERIL} - Hidden Page": can_burrow & can_spin, # You can double Jump to the hidden platform carefully below.
     f"{L_PIGGY_PERIL} - Coin Page": can_burrow,
-    f"{L_PIGGY_PERIL} - Lucky Page": can_burrow & can_double_jump & can_spin,
+    f"{L_PIGGY_PERIL} - Lucky Page": can_reach_letters(L_PIGGY_PERIL),
     f"{L_PIGGY_PERIL} - Letter L": can_burrow, # You can spin your tails through the wall and grab the L without Burrow.
     f"{L_PIGGY_PERIL} - Letter U": can_burrow,
     f"{L_PIGGY_PERIL} - Letter C": can_burrow & can_double_jump & can_spin,
@@ -96,7 +107,7 @@ locations_rules_lookup = {
     f"{L_EGG_ROLL} - Level Page": can_air_dive & can_burrow & can_spin, #Bump Jump is useful for the second evil chicken to skip Spin and Burrow
     f"{L_EGG_ROLL} - Hidden Page": can_air_dive & can_burrow & (can_spin | can_double_jump), #It's possible to defeat the final horde of enemies with only jump, you need to jump off the bees attacks with the right timing though.
     f"{L_EGG_ROLL} - Coin Page": can_air_dive & can_burrow, #coin page can be coin challenge farmed
-    f"{L_EGG_ROLL} - Lucky Page": can_spin & can_burrow & can_air_dive,
+    f"{L_EGG_ROLL} - Lucky Page": can_reach_letters(L_EGG_ROLL),
     f"{L_EGG_ROLL} - Letter L": can_spin,
     f"{L_EGG_ROLL} - Letter U": can_spin & can_burrow,
     f"{L_EGG_ROLL} - Letter C": can_burrow & can_air_dive, #The box on the haystack containing the egg can be obtained with Spin, With enough patience, it can be pushed off and obtained with burrow as well.
@@ -107,7 +118,7 @@ locations_rules_lookup = {
     f"{L_RIPE_ROLLER} - Level Page": can_burrow, #With the power of tight damage boosting, you can make it to the end with nothing
     f"{L_RIPE_ROLLER} - Hidden Page": can_burrow | can_air_dive,
     f"{L_RIPE_ROLLER} - Coin Page": can_double_jump | can_burrow, # Coin page can be coin challenge farmed
-    f"{L_RIPE_ROLLER} - Lucky Page": can_burrow & can_spin & can_air_dive,
+    f"{L_RIPE_ROLLER} - Lucky Page": can_reach_letters(L_RIPE_ROLLER),
     f"{L_RIPE_ROLLER} - Letter L": true,
     f"{L_RIPE_ROLLER} - Letter U": true,
     f"{L_RIPE_ROLLER} - Letter C": can_air_dive,
@@ -117,7 +128,7 @@ locations_rules_lookup = {
     f"{L_PUNGENT_PATHS} - Level Page": can_burrow & can_spin,
     f"{L_PUNGENT_PATHS} - Hidden Page": can_burrow,
     f"{L_PUNGENT_PATHS} - Coin Page": can_burrow,
-    f"{L_PUNGENT_PATHS} - Lucky Page": can_burrow & (can_double_jump | can_spin | can_air_dive),
+    f"{L_PUNGENT_PATHS} - Lucky Page": can_reach_letters(L_PUNGENT_PATHS),
     f"{L_PUNGENT_PATHS} - Letter L": can_burrow,
     f"{L_PUNGENT_PATHS} - Letter U": can_burrow,
     f"{L_PUNGENT_PATHS} - Letter C": can_burrow,
@@ -128,7 +139,7 @@ locations_rules_lookup = {
     f"{L_8_FOLD_PATH} - Level Page": can_burrow & can_air_dive,
     f"{L_8_FOLD_PATH} - Hidden Page": can_burrow,
     f"{L_8_FOLD_PATH} - Coin Page": can_burrow,
-    f"{L_8_FOLD_PATH} - Lucky Page": can_burrow,
+    f"{L_8_FOLD_PATH} - Lucky Page": can_reach_letters(L_8_FOLD_PATH),
     f"{L_8_FOLD_PATH} - Letter L": true,
     f"{L_8_FOLD_PATH} - Letter U": can_burrow,
     f"{L_8_FOLD_PATH} - Letter C": can_burrow,
@@ -138,7 +149,7 @@ locations_rules_lookup = {
     f"{L_LADDER_MATCH} - Level Page": can_spin & can_double_jump,
     f"{L_LADDER_MATCH} - Hidden Page": can_spin & (can_burrow | can_air_dive),
     f"{L_LADDER_MATCH} - Coin Page": can_spin,
-    f"{L_LADDER_MATCH} - Lucky Page": can_spin & can_double_jump & (can_burrow | can_air_dive),
+    f"{L_LADDER_MATCH} - Lucky Page": can_reach_letters(L_LADDER_MATCH),
     f"{L_LADDER_MATCH} - Letter L": true,
     f"{L_LADDER_MATCH} - Letter U": can_spin,
     f"{L_LADDER_MATCH} - Letter C": can_spin,
@@ -148,7 +159,7 @@ locations_rules_lookup = {
     f"{L_MELON_MADNESS} - Level Page": can_burrow & can_spin,
     f"{L_MELON_MADNESS} - Hidden Page": can_burrow,
     f"{L_MELON_MADNESS} - Coin Page": can_burrow,
-    f"{L_MELON_MADNESS} - Lucky Page": can_burrow,
+    f"{L_MELON_MADNESS} - Lucky Page": can_reach_letters(L_MELON_MADNESS),
     f"{L_MELON_MADNESS} - Letter L": can_burrow,
     f"{L_MELON_MADNESS} - Letter U": can_burrow & can_spin,
     f"{L_MELON_MADNESS} - Letter C": can_burrow,
@@ -158,7 +169,7 @@ locations_rules_lookup = {
     f"{L_PEACEFUL_PLACE} - Level Page": (can_burrow | can_air_dive) & can_spin,
     f"{L_PEACEFUL_PLACE} - Hidden Page": can_burrow,
     f"{L_PEACEFUL_PLACE} - Coin Page": can_burrow | can_spin,
-    f"{L_PEACEFUL_PLACE} - Lucky Page": true,
+    f"{L_PEACEFUL_PLACE} - Lucky Page": can_reach_letters(L_PEACEFUL_PLACE),
     f"{L_PEACEFUL_PLACE} - Letter L": true,
     f"{L_PEACEFUL_PLACE} - Letter U": true,
     f"{L_PEACEFUL_PLACE} - Letter C": true,
@@ -168,7 +179,7 @@ locations_rules_lookup = {
     f"{L_CRAWL_WALK_RUN} - Level Page": can_burrow | can_spin,
     f"{L_CRAWL_WALK_RUN} - Hidden Page": can_spin,
     f"{L_CRAWL_WALK_RUN} - Coin Page": can_spin,
-    f"{L_CRAWL_WALK_RUN} - Lucky Page": can_spin,
+    f"{L_CRAWL_WALK_RUN} - Lucky Page": can_reach_letters(L_CRAWL_WALK_RUN),
     f"{L_CRAWL_WALK_RUN} - Letter L": true,
     f"{L_CRAWL_WALK_RUN} - Letter U": can_spin,
     f"{L_CRAWL_WALK_RUN} - Letter C": true,
@@ -178,7 +189,7 @@ locations_rules_lookup = {
     f"{L_SECURING_THE_TALENT} - Level Page": can_burrow & can_spin, #Double Jump is recommended but not needed for the DK level segment
     f"{L_SECURING_THE_TALENT} - Hidden Page": can_air_dive | can_burrow,
     f"{L_SECURING_THE_TALENT} - Coin Page": true,
-    f"{L_SECURING_THE_TALENT} - Lucky Page": can_burrow & can_spin,
+    f"{L_SECURING_THE_TALENT} - Lucky Page": can_reach_letters(L_SECURING_THE_TALENT),
     f"{L_SECURING_THE_TALENT} - Letter L": true,
     f"{L_SECURING_THE_TALENT} - Letter U": can_burrow,
     f"{L_SECURING_THE_TALENT} - Letter C": can_spin,
@@ -188,7 +199,7 @@ locations_rules_lookup = {
     f"{L_TRAPPED_IN_PARADISE} - Level Page": can_burrow,
     f"{L_TRAPPED_IN_PARADISE} - Hidden Page": can_air_dive & (can_spin | can_burrow),
     f"{L_TRAPPED_IN_PARADISE} - Coin Page": can_burrow | can_spin,
-    f"{L_TRAPPED_IN_PARADISE} - Lucky Page": can_burrow,
+    f"{L_TRAPPED_IN_PARADISE} - Lucky Page": can_reach_letters(L_TRAPPED_IN_PARADISE),
     f"{L_TRAPPED_IN_PARADISE} - Letter L": can_burrow | can_spin,
     f"{L_TRAPPED_IN_PARADISE} - Letter U": can_burrow | can_spin,
     f"{L_TRAPPED_IN_PARADISE} - Letter C": can_burrow | can_spin,
@@ -199,27 +210,34 @@ locations_rules_lookup = {
     f"{L_THREE_CANON_SALUTE} - Level Page": can_burrow,
     f"{L_THREE_CANON_SALUTE} - Hidden Page": can_burrow,
     f"{L_THREE_CANON_SALUTE} - Coin Page": can_burrow,
-    f"{L_THREE_CANON_SALUTE} - Lucky Page": can_burrow,
+    f"{L_THREE_CANON_SALUTE} - Lucky Page": can_reach_letters(L_THREE_CANON_SALUTE),
     f"{L_THREE_CANON_SALUTE} - Letter L": true,
     f"{L_THREE_CANON_SALUTE} - Letter U": true,
     f"{L_THREE_CANON_SALUTE} - Letter C": can_burrow,
     f"{L_THREE_CANON_SALUTE} - Letter K": can_burrow,
     f"{L_THREE_CANON_SALUTE} - Letter Y": can_burrow,
 
-    f"{L_CARNIVAL_COURT} - Level Page": can_air_dive & can_spin,
-    f"{L_CARNIVAL_COURT} - Hidden Page": can_spin & (can_burrow | can_air_dive),
+    f"{L_CARNIVAL_COURT} - Level Page": can_reach_tickets(3) & can_spin,
+    f"{L_CARNIVAL_COURT} - Hidden Page": can_reach_tickets(1) & can_spin,
     f"{L_CARNIVAL_COURT} - Coin Page": can_burrow & can_spin & can_air_dive,
-    f"{L_CARNIVAL_COURT} - Lucky Page": can_spin & can_air_dive & can_burrow,
-    f"{L_CARNIVAL_COURT} - Letter L": can_spin,
-    f"{L_CARNIVAL_COURT} - Letter U": can_spin & (can_burrow | can_air_dive),
+    f"{L_CARNIVAL_COURT} - Lucky Page": can_reach_tickets(2) & can_spin & can_reach_letters(L_CARNIVAL_COURT),
+    f"{L_CARNIVAL_COURT} - Letter L": can_reach_tickets(1) & can_spin,
+    f"{L_CARNIVAL_COURT} - Letter U": can_reach_tickets(1) & can_spin & (can_burrow | can_air_dive),
     f"{L_CARNIVAL_COURT} - Letter C": can_burrow,
     f"{L_CARNIVAL_COURT} - Letter K": can_burrow,
     f"{L_CARNIVAL_COURT} - Letter Y": can_air_dive,
+    f"{L_CARNIVAL_COURT} - {CC_BUMPER} Ticket": true,
+    f"{L_CARNIVAL_COURT} - {CC_FORTUNE} Ticket": can_spin,
+    f"{L_CARNIVAL_COURT} - {CC_TARGET} Ticket": can_spin & can_air_dive,
+    f"{L_CARNIVAL_COURT} - {CC_CHICKEN} Ticket": can_air_dive,
+    f"{L_CARNIVAL_COURT} - {CC_WHACK} Ticket": can_air_dive,
+    f"{L_CARNIVAL_COURT} - {CC_FIGHT} Ticket": can_air_dive | can_burrow,
+    f"{L_CARNIVAL_COURT} - {CC_STRENGTH} Ticket": can_air_dive,
 
     f"{L_TERROR_TRAIN} - Level Page": can_air_dive,
     f"{L_TERROR_TRAIN} - Hidden Page": can_spin,
     f"{L_TERROR_TRAIN} - Coin Page": true,
-    f"{L_TERROR_TRAIN} - Lucky Page": can_spin,
+    f"{L_TERROR_TRAIN} - Lucky Page": can_reach_letters(L_TERROR_TRAIN),
     f"{L_TERROR_TRAIN} - Letter L": true,
     f"{L_TERROR_TRAIN} - Letter U": can_spin,
     f"{L_TERROR_TRAIN} - Letter C": true,
@@ -229,7 +247,7 @@ locations_rules_lookup = {
     f"{L_GRAVE_AWAKENING} - Level Page": can_burrow & can_spin, #technically spin can be replaced with Air Dive, but you need to kill a pumpkin enemy OOL by forcing it to fall onto burrow-able ground
     f"{L_GRAVE_AWAKENING} - Hidden Page": can_burrow,
     f"{L_GRAVE_AWAKENING} - Coin Page": true,
-    f"{L_GRAVE_AWAKENING} - Lucky Page": can_burrow,
+    f"{L_GRAVE_AWAKENING} - Lucky Page": can_reach_letters(L_GRAVE_AWAKENING),
     f"{L_GRAVE_AWAKENING} - Letter L": true,
     f"{L_GRAVE_AWAKENING} - Letter U": true,
     f"{L_GRAVE_AWAKENING} - Letter C": true,
@@ -239,7 +257,7 @@ locations_rules_lookup = {
     f"{L_DUNGEON_CRAWL} - Level Page": can_burrow,
     f"{L_DUNGEON_CRAWL} - Hidden Page": can_spin,
     f"{L_DUNGEON_CRAWL} - Coin Page": can_burrow,
-    f"{L_DUNGEON_CRAWL} - Lucky Page": can_spin & can_burrow,
+    f"{L_DUNGEON_CRAWL} - Lucky Page": can_reach_letters(L_DUNGEON_CRAWL),
     f"{L_DUNGEON_CRAWL} - Letter L": true,
     f"{L_DUNGEON_CRAWL} - Letter U": can_spin | can_burrow, # This can just berely be damage boosted to. but it's both an inconvenient method and angle to approach the U.
     f"{L_DUNGEON_CRAWL} - Letter C": can_burrow,
@@ -315,8 +333,6 @@ locations_rules_lookup = {
 
 
 def set_rules(world: NewSuperLuckysTaleWorld):
-    rules_lookup = {}
-
     for hub_index, hub in enumerate(nslt_levels):
         for level in hub.levels:
             if level != world.starting_level:
@@ -331,6 +347,8 @@ def set_rules(world: NewSuperLuckysTaleWorld):
         for puzzle in hub.puzzles:
             puzzle_entrance = world.get_entrance(f"{hub.name} -> {hub.name} - {puzzle}")
             rule = Has(f"{hub.name} - Fox Holes")
+            if world.options.move_rando:
+                rule = rule & (can_air_dive | can_burrow)
             world.set_rule(puzzle_entrance, rule)
 
     if world.options.include_foxington:
@@ -338,16 +356,29 @@ def set_rules(world: NewSuperLuckysTaleWorld):
             if sub_region == "Lyd - Fox Holes":
                 region_entrance = world.get_entrance(f"{H_FOXINGTON} -> Lyd - Fox Holes")
                 rule = Has(ITEM_FOXINGTON_LYD)
+                if world.options.move_rando:
+                    rule = rule & (can_air_dive | can_burrow)
                 world.set_rule(region_entrance, rule)
             if sub_region == "CH1P - Fox Holes":
                 region_entrance = world.get_entrance(f"{H_FOXINGTON} -> CH1P - Fox Holes")
                 rule = Has(ITEM_FOXINGTON_CHIP)
+                if world.options.move_rando:
+                    rule = rule & (can_air_dive | can_burrow)
                 world.set_rule(region_entrance, rule)
             if sub_region == "Warrior - Fox Holes":
                 for level_index, level in enumerate(levels):
                     region_entrance = world.get_entrance(f"Warrior - Fox Holes -> {level}")
                     rule = Has(ITEM_MEDAL, world.options.foxington_medals.value * (level_index + 1))
+                    if world.options.move_rando:
+                        rule = rule & (can_air_dive | can_burrow)
                     world.set_rule(region_entrance, rule)
+
+    for location_name, rule in locations_rules_lookup.items():
+        try:
+            world.set_rule(world.get_location(location_name), rule)
+        except Exception as e:
+            #print(getattr(e, 'message', repr(e)))
+            pass
 
     completion_rule = CanReachRegion(B_JINX)
     if world.options.require_bosses and world.options.include_foxington:
