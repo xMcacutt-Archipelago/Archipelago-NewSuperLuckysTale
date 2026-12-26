@@ -68,7 +68,7 @@ class NewSuperLuckysTaleWorld(World):
             return
         if not self.starting_level:
             self.starting_level = self.random.choice(nslt_starting_levels)
-            print(self.starting_level)
+            #print(self.starting_level)
 
     def create_regions(self):
         create_regions(self)
@@ -88,7 +88,7 @@ class NewSuperLuckysTaleWorld(World):
         set_rules(self)
 
     def fill_slot_data(self) -> dict[str, Any]:
-        self.make_puml()
+        #self.make_puml()
         return {
             "ModVersion": "1.2.0",
             "IncludeFoxington": self.options.include_foxington.value,
