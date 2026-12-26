@@ -127,12 +127,12 @@ locations_rules_lookup = {
 
     f"{L_HARVEST_FESTIVAL} - Level Page": can_burrow & can_spin,
     f"{L_HARVEST_FESTIVAL} - Hidden Page": can_spin | can_double_jump,
-    f"{L_HARVEST_FESTIVAL} - Coin Page": can_burrow,
+    f"{L_HARVEST_FESTIVAL} - Coin Page": can_burrow & can_spin,
     f"{L_HARVEST_FESTIVAL} - Lucky Page": can_reach_letters(L_HARVEST_FESTIVAL),
     f"{L_HARVEST_FESTIVAL} - Letter L": can_burrow,
     f"{L_HARVEST_FESTIVAL} - Letter U": can_burrow,
     f"{L_HARVEST_FESTIVAL} - Letter C": can_burrow,
-    f"{L_HARVEST_FESTIVAL} - Letter K": can_burrow,
+    f"{L_HARVEST_FESTIVAL} - Letter K": can_burrow & can_spin,
     f"{L_HARVEST_FESTIVAL} - Letter Y": can_burrow & can_spin,
 
     f"{L_PUNGENT_PATHS} - Level Page": can_burrow & can_spin,
@@ -229,7 +229,7 @@ locations_rules_lookup = {
 
     f"{L_CARNIVAL_COURT} - Level Page": can_reach_tickets(3) & can_spin,
     f"{L_CARNIVAL_COURT} - Hidden Page": can_reach_tickets(1) & can_spin & (can_burrow | can_air_dive),
-    f"{L_CARNIVAL_COURT} - Coin Page": can_burrow & can_spin & can_air_dive,
+    f"{L_CARNIVAL_COURT} - Coin Page": can_burrow | can_spin | can_air_dive,
     f"{L_CARNIVAL_COURT} - Lucky Page": can_reach_tickets(2) & can_spin & can_reach_letters(L_CARNIVAL_COURT),
     f"{L_CARNIVAL_COURT} - Letter L": can_reach_tickets(1) & can_spin,
     f"{L_CARNIVAL_COURT} - Letter U": can_reach_tickets(1) & can_spin & (can_burrow | can_air_dive),
