@@ -197,7 +197,7 @@ locations_rules_lookup = {
     f"{L_CRAWL_WALK_RUN} - Letter Y": can_spin,
 
     f"{L_SECURING_THE_TALENT} - Level Page": can_burrow & can_spin, #Double Jump is recommended but not needed for the DK level segment
-    f"{L_SECURING_THE_TALENT} - Hidden Page": can_air_dive | can_burrow,
+    f"{L_SECURING_THE_TALENT} - Hidden Page": can_burrow | can_air_dive,
     f"{L_SECURING_THE_TALENT} - Coin Page": true,
     f"{L_SECURING_THE_TALENT} - Lucky Page": can_reach_letters(L_SECURING_THE_TALENT),
     f"{L_SECURING_THE_TALENT} - Letter L": true,
@@ -228,7 +228,7 @@ locations_rules_lookup = {
     f"{L_THREE_CANON_SALUTE} - Letter Y": can_burrow,
 
     f"{L_CARNIVAL_COURT} - Level Page": can_reach_tickets(3) & can_spin,
-    f"{L_CARNIVAL_COURT} - Hidden Page": can_reach_tickets(1) & can_spin,
+    f"{L_CARNIVAL_COURT} - Hidden Page": can_reach_tickets(1) & can_spin & (can_burrow | can_air_dive),
     f"{L_CARNIVAL_COURT} - Coin Page": can_burrow & can_spin & can_air_dive,
     f"{L_CARNIVAL_COURT} - Lucky Page": can_reach_tickets(2) & can_spin & can_reach_letters(L_CARNIVAL_COURT),
     f"{L_CARNIVAL_COURT} - Letter L": can_reach_tickets(1) & can_spin,
@@ -241,7 +241,7 @@ locations_rules_lookup = {
     f"{L_CARNIVAL_COURT} - {CC_TARGET} Ticket": can_spin & can_air_dive,
     f"{L_CARNIVAL_COURT} - {CC_CHICKEN} Ticket": can_air_dive,
     f"{L_CARNIVAL_COURT} - {CC_WHACK} Ticket": can_air_dive,
-    f"{L_CARNIVAL_COURT} - {CC_FIGHT} Ticket": can_air_dive | can_burrow,
+    f"{L_CARNIVAL_COURT} - {CC_FIGHT} Ticket": can_burrow | can_air_dive,
     f"{L_CARNIVAL_COURT} - {CC_STRENGTH} Ticket": can_air_dive,
 
     f"{L_TERROR_TRAIN} - Level Page": can_air_dive,
@@ -273,13 +273,13 @@ locations_rules_lookup = {
     f"{L_DUNGEON_CRAWL} - Letter C": can_burrow,
     f"{L_DUNGEON_CRAWL} - Letter K": can_burrow,
     f"{L_DUNGEON_CRAWL} - Letter Y": can_burrow & can_spin,
-    
+
     f"Defeat {B_MITTENS}": true, # Nothing needed
     f"Defeat {B_TESS}": can_spin,
     f"Defeat {B_BUTTONS}": can_spin,
     f"Defeat {B_MEOWMALADE}": can_spin,
     f"Defeat {B_JINX}": true, #nothing needed
-    
+
     f"{H_SKY_CASTLE} - {P_SLIDING} 1 - {PAGE}": true,
     f"{H_SKY_CASTLE} - {P_SLIDING} 2 - {PAGE}": true,
     f"{H_SKY_CASTLE} - {P_SLIDING} 3 - {PAGE}": true,
@@ -303,7 +303,7 @@ locations_rules_lookup = {
     f"{H_GILLY_ISLAND} - {P_SLIDING} 4 - {PAGE}": true,
     f"{H_GILLY_ISLAND} - {P_SLIDING} 5 - {PAGE}": true,
     f"{H_GILLY_ISLAND} - {P_SLIDING} 6 - {PAGE}": true,
-    
+
     f"{H_HAUNTINGHAM} - {P_MARBLE} 1 - {PAGE}": true,
     f"{H_HAUNTINGHAM} - {P_MARBLE} 2 - {PAGE}": true,
 
@@ -358,7 +358,7 @@ def set_rules(world: NewSuperLuckysTaleWorld):
             puzzle_entrance = world.get_entrance(f"{hub.name} -> {hub.name} - {puzzle}")
             rule = Has(f"{hub.name} - Fox Holes")
             if world.options.move_rando:
-                rule = rule & (can_air_dive | can_burrow)
+                rule = rule & (can_burrow | can_air_dive)
             world.set_rule(puzzle_entrance, rule)
 
     if world.options.include_foxington:
@@ -367,20 +367,20 @@ def set_rules(world: NewSuperLuckysTaleWorld):
                 region_entrance = world.get_entrance(f"{H_FOXINGTON} -> Lyd - Fox Holes")
                 rule = Has(ITEM_FOXINGTON_LYD)
                 if world.options.move_rando:
-                    rule = rule & (can_air_dive | can_burrow)
+                    rule = rule & (can_burrow | can_air_dive)
                 world.set_rule(region_entrance, rule)
             if sub_region == "CH1P - Fox Holes":
                 region_entrance = world.get_entrance(f"{H_FOXINGTON} -> CH1P - Fox Holes")
                 rule = Has(ITEM_FOXINGTON_CHIP)
                 if world.options.move_rando:
-                    rule = rule & (can_air_dive | can_burrow)
+                    rule = rule & (can_burrow | can_air_dive)
                 world.set_rule(region_entrance, rule)
             if sub_region == "Warrior - Fox Holes":
                 for level_index, level in enumerate(levels):
                     region_entrance = world.get_entrance(f"Warrior - Fox Holes -> {level}")
                     rule = Has(ITEM_MEDAL, world.options.foxington_medals.value * (level_index + 1))
                     if world.options.move_rando:
-                        rule = rule & (can_air_dive | can_burrow)
+                        rule = rule & (can_burrow | can_air_dive)
                     world.set_rule(region_entrance, rule)
 
     for location_name, rule in locations_rules_lookup.items():
