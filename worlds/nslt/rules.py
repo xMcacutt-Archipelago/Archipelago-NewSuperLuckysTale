@@ -11,10 +11,10 @@ if TYPE_CHECKING:
     from . import NewSuperLuckysTaleWorld
 
 
-can_double_jump = Has(MOVE_DOUBLE_JUMP, options=[OptionFilter(MoveRandomization, MoveRandomization.option_true)])
-can_spin = HasAny(MOVE_SPIN, options=[OptionFilter(MoveRandomization, MoveRandomization.option_true)])
-can_burrow = HasAny(MOVE_BURROW, options=[OptionFilter(MoveRandomization, MoveRandomization.option_true)])
-can_air_dive = Has(MOVE_AIR_DIVE, options=[OptionFilter(MoveRandomization, MoveRandomization.option_true)])
+can_double_jump = Has(MOVE_DOUBLE_JUMP, options=[OptionFilter(MoveRandomization, MoveRandomization.option_true)], filtered_resolution=True)
+can_spin = HasAny(MOVE_SPIN, options=[OptionFilter(MoveRandomization, MoveRandomization.option_true)], filtered_resolution=True)
+can_burrow = HasAny(MOVE_BURROW, options=[OptionFilter(MoveRandomization, MoveRandomization.option_true)], filtered_resolution=True)
+can_air_dive = Has(MOVE_AIR_DIVE, options=[OptionFilter(MoveRandomization, MoveRandomization.option_true)], filtered_resolution=True)
 true = True_()
 
 def can_reach_letters(level: str):
