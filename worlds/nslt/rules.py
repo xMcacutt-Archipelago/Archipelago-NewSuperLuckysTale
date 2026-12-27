@@ -158,7 +158,7 @@ locations_rules_lookup = {
 
     f"{L_LADDER_MATCH} - Level Page": can_spin & can_double_jump,
     f"{L_LADDER_MATCH} - Hidden Page": can_spin & (can_burrow | can_air_dive),
-    f"{L_LADDER_MATCH} - Coin Page": can_spin,
+    f"{L_LADDER_MATCH} - Coin Page": can_spin & (can_burrow | can_air_dive | can_double_jump),
     f"{L_LADDER_MATCH} - Lucky Page": can_reach_letters(L_LADDER_MATCH),
     f"{L_LADDER_MATCH} - Letter L": true,
     f"{L_LADDER_MATCH} - Letter U": can_spin,
